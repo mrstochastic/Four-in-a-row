@@ -1,0 +1,258 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Status bar */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  min-height: 2rem;
+}
+
+.disc {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.disc.small {
+  width: 1rem;
+  height: 1rem;
+}
+
+.disc.red {
+  background: #e63946;
+}
+
+.disc.yellow {
+  background: #ffbe0b;
+}
+
+/* Board */
+.board {
+  display: inline-block;
+  background: #16213e;
+  border-radius: 12px;
+  padding: 8px;
+  position: relative;
+}
+
+/* Column hover headers */
+.column-headers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 0 0 4px 0;
+}
+
+.col-header {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.col-header:hover {
+  opacity: 0.5;
+}
+
+.col-header.red {
+  background: #e63946;
+}
+
+.col-header.yellow {
+  background: #ffbe0b;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  background: #0f3460;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #1a1a2e;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.1s, box-shadow 0.3s;
+  position: relative;
+}
+
+.cell.red {
+  background: #e63946;
+  cursor: default;
+}
+
+.cell.yellow {
+  background: #ffbe0b;
+  cursor: default;
+}
+
+.cell.winning {
+  box-shadow: 0 0 12px 4px #fff;
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* Drop animation */
+.cell.dropping {
+  animation: drop 0.35s ease-in forwards;
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-400%);
+    opacity: 0.7;
+  }
+  70% {
+    transform: translateY(5%);
+  }
+  85% {
+    transform: translateY(-3%);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.6);
+  }
+  to {
+    box-shadow: 0 0 18px 6px rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Reset button */
+.reset-btn {
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  background: #0f3460;
+  color: #eee;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: #1a4a8a;
+}
+
+/* Win / Draw overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  animation: fadeIn 0.3s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  background: #16213e;
+  padding: 2rem 3rem;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.overlay-content p {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive sizing — fit board within viewport */
+.cell {
+  width: clamp(32px, min(10vw, 7vh), 58px);
+}
+
+.col-header {
+  width: clamp(32px, min(10vw, 7vh), 58px);
+}
+
+@media (max-height: 600px) {
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .status {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .reset-btn {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .grid, .column-headers {
+    gap: 4px;
+  }
+
+  .grid {
+    padding: 6px;
+  }
+
+  .board {
+    padding: 6px;
+  }
+}

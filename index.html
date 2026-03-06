@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four in a Row</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Four in a Row</h1>
+    <div class="status" id="status">
+      <span class="disc red small"></span> Player 1's turn
+    </div>
+    <div class="board" id="board">
+      <div class="column-headers" id="column-headers"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <button class="reset-btn" id="reset-btn">New Game</button>
+    <div class="overlay hidden" id="overlay">
+      <div class="overlay-content">
+        <p id="overlay-message"></p>
+        <button class="reset-btn" id="overlay-reset-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
